@@ -17,7 +17,7 @@ A user contains sufficient information to be able to login and perform operation
 >	**_id** _int64_ Id reference  
 	**name** _string_ Name  
 	**email** _string_ Email address, used for authentication  
-	**password** _string_ Account password, represented as "******" when getting User(s)  
+	**password** _string_ Account password, represented as "*********" when getting User(s)  
 	**organization** _string_ Organization account belongs to  
 	**Role** _string_ Role the account takes 
   

@@ -6,7 +6,7 @@ The following routes are supported for performing operations on the User entity.
 [RegisterUser POST /admin](#RegisterUser)  
 [BulkRegister POST /admin-collection](#BulkRegister)  
 [GetUsers GET /admin/getusers/{Role}/{Organization}](#GetUsers)  
-[UpdateUser PUT /admin}](#UpdateUser)
+[UpdateUser PUT /admin](#UpdateUser)
 [DeleteUser DELETE /admin/{Id}](#DeleteUser)
 
 ## JSON Representation:

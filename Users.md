@@ -90,7 +90,9 @@ curl -X POST xtern-matching.appspot.com/admin-collection \
 	Datastore ErrFieldMismatch if types do not agree of if data structure models differ  
 	Error hashing password  
 	Invalid structure for Datastore  
+
 ***
+
 ### <a name="GetUsers"></a>GetUsers
 >	Gets Users that contain the proper Role and Organization
 
@@ -115,6 +117,7 @@ curl -X GET xtern-matching.appspot.com/admin/getusers/admin/init
 	Datastore ErrFieldMismatch if types do not agree of if data structure models differ  
 
 ***
+
 ### <a name="UpdateUser"></a>UpdateUser
 >	Updates a user in the database.  Uses the Id provided in the JSON request body to update the User.
 	If the password is to remain the same, use "******" for the value
@@ -144,7 +147,9 @@ curl -X PUT xtern-matching.appspot.com/admin \
 ##### Internal Server Error 500:
 >	Error hashing new password  
 	Datastore ErrFieldMismatch if types do not agree of if data structure models differ  
+
 ***
+
 ### <a name="DeleteUser"></a>DeleteUser
 >	Removes a User from the database
 

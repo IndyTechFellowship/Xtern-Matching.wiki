@@ -6,7 +6,6 @@ The following routes are supported for performing operations on the User entity.
 [RegisterUser POST /admin](#RegisterUser)  
 [BulkRegister POST /admin-collection](#BulkRegister)  
 [GetUsers GET /admin/getusers/{Role}/{Organization}](#GetUsers)  
-[GetStudents GET /student](#GetStudents)  
 [UpdateUser PUT /admin}](#UpdateUser)
 [DeleteUser DELETE /admin/{Id}](#DeleteUser)
 
@@ -23,7 +22,7 @@ A user contains sufficient information to be able to login and perform operation
   
 ## API Reference
 Note: to run in Postman, just take the information contained in the quotes of --data and paste in the body field.
-### <a name="RegisterUser"></a>### RegisterUser
+### <a name="RegisterUser"></a>RegisterUser
 >	Registers a User to the database
 
 #### URL Structure:
@@ -54,30 +53,6 @@ curl -X POST http://xtern-matching.appspot.com/admin \
 >	Error executing query  
 	Error hashing password  
 	Invalid structure for Datastore  
-
-***
-### <a name="GetStudent"></a>GetStudent
->	Retrieves the requested Student by Id
-
-#### URL Structure:
->	xtern-matching.appspot.com/student/{Id}
-
-#### Example Request:
-```bash
-curl -X GET xtern-matching.appspot.com/student/01234567
-```
-
-#### Returns
->	Student JSON representation.  See [Student data format](#StudentStruct) for more information. 
-
-#### Errors
-
-##### Bad Request 400:
->	Missing or invalid Id in request
-
-##### Internal Server Error 500:
->	Datastore ErrFieldMismatch if types do not agree of if data structure models differ
-
 
 ***
 

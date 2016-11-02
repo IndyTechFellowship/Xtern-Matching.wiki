@@ -7,8 +7,8 @@ The following routes are supported for performing operations on the Company enti
 [GetCompany GET /company/{Id}](#GetCompany)  
 [GetCurrentCompany GET /company/getCurrentCompany](#GetCurrentCompany)  
 [AddStudent POST company/addStudent](#AddStudent)  
-[RemoveStudent POST /company/removeStudent}](#RemoveStudent)
-[SwitchStudents POST /company/switchStudents](#SwitchStudents)
+[RemoveStudent POST /company/removeStudent}](#RemoveStudent)  
+[SwitchStudents POST /company/switchStudents](#SwitchStudents)  
 
 ## JSON Representation:
 

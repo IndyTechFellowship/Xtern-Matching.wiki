@@ -6,24 +6,24 @@ The following routes are supported for performing operations on the Student enti
 [CreateStudent POST /student](#CreateStudent)  
 [GetStudent GET /student/{Id}](#GetStudent)  
 [GetStudents GET /student](#GetStudents)  
-[UpdateResume POST /student/{Id}](#UpdateResume)
+[(Deprecated) UpdateResume POST /student/{Id}](#UpdateResume)
 
 ## JSON Representation:
 
-### Language Structure:
-Languages and skills are categorized in order to provide filtering for a particular desired skill domain and to provide a color code for skills to make recruiting easier. 
+### Skill Structure:
+Skills are categorized in order to provide filtering for a particular desired skill domain and to provide a color code for skills to make recruiting easier. 
 >	**name** _string_ Language or skill name  
 	**category** _string_ Category the language falls under
 
 ### Grade Structure:
-Grades are given in the recruitment process to provide a ranking mechanism for Students.  To allow for different grading schemes such as a letter grade, there is a text representation that correlates to a numeric value.
->	**text** _string_ Text representation of the grade  
-	**value** _string_ Numeric value of assessment to control granularity
+Grades are given in the recruitment process to provide a ranking mechanism for Students.  Each Grade contains the key to the reviewer and the associated grade.
+>	**reviewer** _int_ Id of the reviewer 
+	**grade** _float_ Numeric value of assessment to control granularity
 
 ### Comment Structure:
->	**author** _string_ Author of Comment  
-	**group** _string_ Group author belongs to  
-	**text** _string_ Content of comment  
+>	**authorName** _string_ Author of Comment  
+	**author** _int_ Id of the author
+	**message** _string_ Content of comment  
 
 ### <a name="StudentStruct"></a>Student Structure:  
 A Student contains all the information that was filled out during the application process.  The Student uses the Language, Grade and Comment structures for fields.
@@ -37,15 +37,14 @@ A Student contains all the information that was filled out during the applicatio
 	**workStatus** _string_ Current work status (Citizen, Visa, etc.)  
 	**homeState** _string_ Home state  
 	**gender** _string_ Gender  
-	**languages** _List of(Language)_ List of known programming languages and skills  
+	**skills** _List of(Skill)_ List of known programming languages and skills  
 	**resume** _string_ Link to resume for retrieval  
 	**linkedinUrl** _string_ Link to LinkedIn profile  
 	**personalWebiteUrl** _string_ Link to personal website  
-	**interestedIn** _List of(string)_  List of job types student is interested in  
-	**interestedInEmail** _string_ True or false: if student is interested in receiving emails  
-	**r1Grade** _Grade_ Grade from reviewing the student  
+	**interests** _List of(string)_  List of job types student is interested in  
+	**grade** _float_ Grade from reviewing the student  
+        **reviewerGrades** _List of(Grade)_ Grades from reviewers of the student  
 	**status** _string_ Current status in the Recruitment process  
-	**comments** _List of(Comment)_ Comments made on student  
   
 ## API Reference
 Note: to run in Postman, just take the information contained in the quotes of --data and paste in the body field.
@@ -136,7 +135,7 @@ curl -X GET xtern-matching.appspot.com/student
 
 ***
 ### <a name="UpdateResume"></a>UpdateResume
->	Updates the resume of a particular student
+>	(Deprecated) Updates the resume of a particular student
 
 #### URL Structure:
 >	xtern-matching.appspot.com/student/resume/{Id}

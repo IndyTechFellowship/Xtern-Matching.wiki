@@ -19,7 +19,7 @@ The following routes are supported for performing operations on the Organization
   
 ## API Reference
 Note: to run in Postman, just take the information contained in the quotes of --data and paste in the body field.
-### <a name="CreateOrganizatoin"></a>CreateOrganization
+### <a name="CreateOrganization"></a>CreateOrganization
 >	Adds Companies to the database
 
 #### URL Structure:

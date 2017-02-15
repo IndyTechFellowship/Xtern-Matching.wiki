@@ -7,6 +7,8 @@ The following routes are supported for performing operations on the Student enti
 [GetStudent GET /student/{studentKey}](#GetStudent)  
 [GetStudents GET /student](#GetStudents)  
 [ExportStudents GET /student/export](#ExportStudents)  
+[SetGrade PUT /student/{studentKey}/grade](#SetGrade)  
+[SetStatus PUT /student/{studentKey}/status](#SetStatus)  
 [(Deprecated) UpdateResume POST /student/{Id}](#UpdateResume)
 
 ## JSON Representation:
@@ -147,6 +149,47 @@ curl -X GET xtern-matching.appspot.com/student/export
 
 #### Returns
 >	students.csv : Exported list of students in CSV formatting 
+
+#### Errors
+
+##### Internal Server Error 500:
+>	Datastore ErrFieldMismatch if types do not agree of if data structure models differ
+
+***
+### <a name="SetGrade"></a>SetGrade
+>	Sets the Grade of a particular student
+
+#### URL Structure:
+>	xtern-matching.appspot.com/{studentKey}/grade
+
+#### Example Request:
+```bash
+curl -X GET xtern-matching.appspot.com/{studentKey}/grade
+--data '[{grade : 5.0}]'
+```
+
+#### Returns
+>	None
+
+#### Errors
+
+##### Internal Server Error 500:
+>	Datastore ErrFieldMismatch if types do not agree of if data structure models differ
+
+### <a name="SetGrade"></a>SetGrade
+>	Sets the Grade of a particular student
+
+#### URL Structure:
+>	xtern-matching.appspot.com/{studentKey}/status
+
+#### Example Request:
+```bash
+curl -X GET xtern-matching.appspot.com/{studentKey}/status
+--data '[{status : "Accepted"}]'
+```
+
+#### Returns
+>	None
 
 #### Errors
 

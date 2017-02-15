@@ -4,8 +4,9 @@ Students are applicants in the Xtern recruiting process.  They contain all the n
 The following routes are supported for performing operations on the Student entity.
 
 [CreateStudent POST /student](#CreateStudent)  
-[GetStudent GET /student/{Id}](#GetStudent)  
+[GetStudent GET /student/{studentKey}](#GetStudent)  
 [GetStudents GET /student](#GetStudents)  
+[ExportStudents GET /student/export](#ExportStudents)  
 [(Deprecated) UpdateResume POST /student/{Id}](#UpdateResume)
 
 ## JSON Representation:
@@ -132,6 +133,25 @@ curl -X GET xtern-matching.appspot.com/student
 ##### Internal Server Error 500:
 >	Datastore ErrFieldMismatch if types do not agree of if data structure models differ
 
+***
+### <a name="ExportStudents"></a>ExportStudents
+>	Exports all students in the database to a csv file
+
+#### URL Structure:
+>	xtern-matching.appspot.com/student/export
+
+#### Example Request:
+```bash
+curl -X GET xtern-matching.appspot.com/student/export
+```
+
+#### Returns
+>	students.csv : Exported list of students in CSV formatting 
+
+#### Errors
+
+##### Internal Server Error 500:
+>	Datastore ErrFieldMismatch if types do not agree of if data structure models differ
 
 ***
 ### <a name="UpdateResume"></a>UpdateResume

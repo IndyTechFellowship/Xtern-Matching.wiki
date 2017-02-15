@@ -165,7 +165,7 @@ curl -X GET xtern-matching.appspot.com/student/export
 #### Example Request:
 ```bash
 curl -X GET xtern-matching.appspot.com/{studentKey}/grade
---data '[{grade : 5.0}]'
+--data '{grade : 5.0}'
 ```
 
 #### Returns
@@ -185,7 +185,7 @@ curl -X GET xtern-matching.appspot.com/{studentKey}/grade
 #### Example Request:
 ```bash
 curl -X GET xtern-matching.appspot.com/{studentKey}/status
---data '[{status : "Accepted"}]'
+--data '{status : "Accepted"}'
 ```
 
 #### Returns

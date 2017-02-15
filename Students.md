@@ -176,8 +176,8 @@ curl -X GET xtern-matching.appspot.com/{studentKey}/grade
 ##### Internal Server Error 500:
 >	Datastore ErrFieldMismatch if types do not agree of if data structure models differ
 
-### <a name="SetGrade"></a>SetGrade
->	Sets the Grade of a particular student
+### <a name="SetStatus"></a>SetStatus
+>	Sets the Status of a particular student
 
 #### URL Structure:
 >	xtern-matching.appspot.com/{studentKey}/status

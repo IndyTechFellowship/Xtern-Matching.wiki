@@ -1,24 +1,23 @@
-Users belong to a particular organization.  There are varying roles that a user can take from admin to company recruiter.  Any comment left for a student is tied to a User account
+Users belong to a particular organization.  There are varying roles that a user can take from user to company recruiter.  Any comment left for a student is tied to a User account
 
 ## API Overview
 The following routes are supported for performing operations on the User entity.
 
-[RegisterUser POST /admin](#RegisterUser)  
-[BulkRegister POST /admin-collection](#BulkRegister)  
-[GetUsers GET /admin/getusers/{Role}/{Organization}](#GetUsers)  
-[UpdateUser PUT /admin](#UpdateUser)  
-[DeleteUser DELETE /admin/{Id}](#DeleteUser)  
+[RegisterUser POST /user](#RegisterUser)  
+[Login POST /auth/login](#Login)
+[GetUser GET /user/{userKey}](#GetUser)  
+[GetUsers GET /user/org/{orgKey}](#GetUsers)  
+[GetUsersByOrgName GET /user/orgName/{orgName}](#GetUsersByOrgName)  
+[UpdateUser PUT /user/{userKey}](#UpdateUser)  
+[DeleteUser DELETE /user/{userKey}](#DeleteUser)  
 
 ## JSON Representation:
 
 ### <a name="UserStruct"></a>User Structure
 A user contains sufficient information to be able to login and perform operations on behalf of an organization.
->	**_id** _int64_ Id reference  
-	**name** _string_ Name  
+>	**name** _string_ Name  
 	**email** _string_ Email address, used for authentication  
-	**password** _string_ Account password, represented as "*********" when getting User(s)  
-	**organization** _string_ Organization account belongs to  
-	**Role** _string_ Role the account takes 
+	**password** _string_ Account password, think about not returning when getting User(s), code was removed at some point
   
 ## API Reference
 Note: to run in Postman, just take the information contained in the quotes of --data and paste in the body field.
@@ -26,25 +25,21 @@ Note: to run in Postman, just take the information contained in the quotes of --
 >	Registers a User to the database
 
 #### URL Structure:
->	http://xtern-matching.appspot.com/admin
+>	http://xtern-matching.appspot.com/user
 
 #### Example Request:
 ```bash
-curl -X POST http://xtern-matching.appspot.com/admin \
+curl -X POST http://xtern-matching.appspot.com/user \
 --data '{"name": "Joe Smith",
          "email":"somewhere@gmail.com",
-         "password":"admin1",
-         "organization": "admin", 
-         "role": "admin"}'
+         "password":"user1",
+         "orgKey": 123456}'
 ```
 
 #### Returns
 >	None
 
 #### Errors
-
-##### Bad Request 400:
->	Invalid User JSON formatting
 
 ##### Conflict 409:
 >	User already exists in Datastore  
@@ -56,52 +51,43 @@ curl -X POST http://xtern-matching.appspot.com/admin \
 
 ***
 
-### <a name="BulkRegister"></a>BulkRegister
-### BulkRegister
->	Bulk Registers Users to the database
+### <a name="Login"></a>Login
+>	Attempts a login with the given credentials and generates a web token for authentication
 
 #### URL Structure:
->	xtern-matching.appspot.com/admin-collection
+>	xtern-matching.appspot.com/login
 
 #### Example Request:
 ```bash
-curl -X POST xtern-matching.appspot.com/admin-collection \
---data '[{"name": "Joe Smith", 
-          "email":"somewhere@gmail.com",
-          "password":"admin1", 
-          "organization": "admin", 
-          "role": "admin"}]'
+curl -X POST xtern-matching.appspot.com/login \
+--data '{ "email":"somewhere@gmail.com",
+          "password":"user1"}'
 ```
 
 #### Returns
->	None
+>	```
+{token: <Generated JWT>,
+organizationName : <orgName>
+}
+```
 
 #### Errors
 
-##### Created 201:
->	An error occured when processing one of the Users  
-	Some Users already exist
-
-##### Accepted 202:
->	No new users added
-
 ##### Internal Server Error 500:
->	Invalid User JSON formatting  
-	Datastore ErrFieldMismatch if types do not agree of if data structure models differ  
-	Error hashing password  
-	Invalid structure for Datastore  
+>	Error hashing password  
+	Error validating user
 
 ***
 
-### <a name="GetUsers"></a>GetUsers
->	Gets Users that contain the proper Role and Organization
+### <a name="GetUser"></a>GetUser
+>	Gets the corresponding user associated with the particular key
 
 #### URL Structure:
->	xtern-matching.appspot.com/admin/getusers/{Role}/{Organization}
+>	xtern-matching.appspot.com/user/{userKey}
 
 #### Example Request:
 ```bash
-curl -X GET xtern-matching.appspot.com/admin/getusers/admin/init
+curl -X GET xtern-matching.appspot.com/user/123456
 ```
 
 #### Returns
@@ -109,40 +95,77 @@ curl -X GET xtern-matching.appspot.com/admin/getusers/admin/init
 
 ##### Errors
 
-###### Bad Request 400:
->	Missing or invalid Role or Organization in request
-
 ###### Internal Server Error 500:
 >	Error executing query  
 	Datastore ErrFieldMismatch if types do not agree of if data structure models differ  
 
 ***
 
-### <a name="UpdateUser"></a>UpdateUser
->	Updates a user in the database.  Uses the Id provided in the JSON request body to update the User.
-	If the password is to remain the same, use "******" for the value
+### <a name="GetUsers"></a>GetUsers
+>	Gets Users that are associated with a particular organization
 
 #### URL Structure:
->	xtern-matching.appspot.com/admin
+>	xtern-matching.appspot.com/user/org/{orgKey}
 
 #### Example Request:
 ```bash
-curl -X PUT xtern-matching.appspot.com/admin \
---data '{"_id" : 6348855016685568, 
-         "name": "Joe Smith",
+curl -X GET xtern-matching.appspot.com/user/org/123456
+```
+
+#### Returns
+>	List_of(User JSON Representation)
+
+##### Errors
+
+###### Internal Server Error 500:
+>	Error executing query  
+	Error decoding orgKey
+	Datastore ErrFieldMismatch if types do not agree of if data structure models differ  
+
+***
+
+### <a name="GetUsersByOrgName"></a>GetUsersByOrgName
+>	Gets Users that are associated with a particular organization by organization name
+
+#### URL Structure:
+>	xtern-matching.appspot.com/user/orgName/{orgKey}
+
+#### Example Request:
+```bash
+curl -X GET xtern-matching.appspot.com/user/orgName/"Qualcomm"
+```
+
+#### Returns
+>	List_of(User JSON Representation)
+
+##### Errors
+
+###### Internal Server Error 500:
+>	Error executing query  
+	Error getting orgKey from orgName
+	Datastore ErrFieldMismatch if types do not agree of if data structure models differ  
+
+***
+
+### <a name="UpdateUser"></a>UpdateUser
+>	Updates a user in the database.  Uses the Id provided in the JSON request body to update the User.
+	If the password is to remain the same, use "" for the value
+
+#### URL Structure:
+>	xtern-matching.appspot.com/user/<userKey>
+
+#### Example Request:
+```bash
+curl -X PUT xtern-matching.appspot.com/user/123456 \
+--data '{"name": "Joe Smith",
 	 "email":"somewhere-different@gmail.com", 
-         "password":"admin1",
-	 "organization": "admin", 
-         "role":"admin"}'
+         "password":"user1"}'
 ```
 
 #### Returns
 >	None
 
 #### Errors
-
-##### Bad Request 400:
->	Invalid User JSON formatting
 
 ##### Internal Server Error 500:
 >	Error hashing new password  
@@ -154,20 +177,17 @@ curl -X PUT xtern-matching.appspot.com/admin \
 >	Removes a User from the database
 
 #### URL Structure:
-> xtern-matching.appspot.com/admin/{Id}
+> xtern-matching.appspot.com/user/{userKey}
 
 #### Example Request:
 ```bash
-curl -X DELETE xtern-matching.appspot.com/admin/6348855016685568
+curl -X DELETE xtern-matching.appspot.com/user/6348855016685568
 ```
 
 #### Returns
 >	None
 
 #### Errors
-
-##### Bad Request 400:
->	Missing or invalid Id in request
 
 ##### Internal Server Error 500:
 >	Error deleting User in Datastore
